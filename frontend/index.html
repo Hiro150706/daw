@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0f172a" />
+  <title>TechStore | Tienda de Tecnología</title>
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/png" href="./icons/icon-192.png" />
+  <link rel="apple-touch-icon" href="./icons/icon-192.png" />
+  <link rel="stylesheet" href="./css/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand">
+        <span class="brand-logo">⚡</span>
+        <div>
+          <h1>TechStore</h1>
+          <small>Tienda de Tecnología Multiplataforma</small>
+        </div>
+      </div>
+
+      <nav class="nav-tabs">
+        <span id="apiStatus" class="status-pill">Conectando con Render...</span>
+        <button class="tab-btn active" data-view="tienda">🛍️ Catálogo</button>
+        <button class="tab-btn" data-view="admin">⚙️ Administración</button>
+        <button id="btnInstall" class="btn-install hidden">📲 Instalar App</button>
+        <button id="btnOpenCart" class="btn-cart">
+          🛒 Carrito <span id="cartCount" class="badge">0</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- VISTA TIENDA -->
+    <section id="view-tienda" class="view active">
+      <div class="toolbar">
+        <input type="search" id="searchInput" placeholder="Buscar laptop, mouse, marca o especificación..." />
+        <select id="categoryFilter">
+          <option value="">Todas las categorías</option>
+        </select>
+      </div>
+
+      <div id="productosGrid" class="products-grid"></div>
+    </section>
+
+    <!-- VISTA ADMINISTRACIÓN CRUD -->
+    <section id="view-admin" class="view">
+      <div class="admin-subtabs">
+        <button class="subtab-btn active" data-admin="productos">Productos</button>
+        <button class="subtab-btn" data-admin="categorias">Categorías</button>
+        <button class="subtab-btn" data-admin="clientes">Clientes</button>
+        <button class="subtab-btn" data-admin="pedidos">Pedidos</button>
+      </div>
+
+      <!-- ADMIN PRODUCTOS -->
+      <div id="admin-productos" class="admin-panel active">
+        <div class="panel-header">
+          <h2>Gestión de Productos</h2>
+          <button class="btn-primary" onclick="abrirModalProducto()">+ Nuevo Producto</button>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Código</th>
+                <th>Producto</th>
+                <th>Categoría</th>
+                <th>Marca / Color</th>
+                <th>Precio</th>
+                <th>Desc.</th>
+                <th>Stock</th>
+                <th>Acciones</th>
+              </tr>
+            </thead>
+            <tbody id="tablaProductos"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- ADMIN CATEGORÍAS -->
+      <div id="admin-categorias" class="admin-panel">
+        <div class="panel-header">
+          <h2>Gestión de Categorías</h2>
+          <button class="btn-primary" onclick="abrirModalCategoria()">+ Nueva Categoría</button>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Nombre</th>
+                <th>Descripción</th>
+                <th>Estado</th>
+                <th>Acciones</th>
+              </tr>
+            </thead>
+            <tbody id="tablaCategorias"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- ADMIN CLIENTES -->
+      <div id="admin-clientes" class="admin-panel">
+        <div class="panel-header">
+          <h2>Gestión de Clientes</h2>
+          <button class="btn-primary" onclick="abrirModalCliente()">+ Nuevo Cliente</button>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Nombre Completo</th>
+                <th>Teléfono</th>
+                <th>Correo</th>
+                <th>Dirección</th>
+                <th>Acciones</th>
+              </tr>
+            </thead>
+            <tbody id="tablaClientes"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- ADMIN PEDIDOS -->
+      <div id="admin-pedidos" class="admin-panel">
+        <div class="panel-header">
+          <h2>Gestión de Pedidos</h2>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Cliente</th>
+                <th>Fecha</th>
+                <th>Total</th>
+                <th>Estado</th>
+                <th>Acciones</th>
+              </tr>
+            </thead>
+            <tbody id="tablaPedidos"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- DRAWER CARRITO -->
+  <aside id="cartDrawer" class="drawer">
+    <div class="drawer-header">
+      <h3>🛒 Tu Carrito</h3>
+      <button id="btnCloseCart" class="btn-icon">✕</button>
+    </div>
+    <div id="cartItems" class="drawer-body"></div>
+    <div class="drawer-footer">
+      <div class="checkout-box">
+        <label for="checkoutCliente">Cliente que realiza el pedido:</label>
+        <select id="checkoutCliente"></select>
+      </div>
+      <div class="cart-total-row">
+        <span>Total:</span>
+        <strong id="cartTotal">S/ 0.00</strong>
+      </div>
+      <button id="btnCheckout" class="btn-primary full-width">Confirmar Compra</button>
+    </div>
+  </aside>
+
+  <!-- MODAL GENÉRICO -->
+  <div id="modalBackdrop" class="modal-backdrop">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="modalTitle">Formulario</h3>
+        <button onclick="cerrarModal()" class="btn-icon">✕</button>
+      </div>
+      <div id="modalBody" class="modal-body"></div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script src="./js/config.js"></script>
+  <script src="./js/app.js"></script>
+</body>
+</html>
