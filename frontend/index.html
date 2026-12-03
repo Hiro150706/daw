@@ -22,10 +22,11 @@
       </div>
 
       <nav class="nav-tabs">
-        <span id="apiStatus" class="status-pill">Conectando con Render...</span>
+        <span id="apiStatus" class="status-pill">Conectando con Firebase...</span>
         <button class="tab-btn active" data-view="tienda">🛍️ Catálogo</button>
-        <button class="tab-btn" data-view="admin">⚙️ Administración</button>
+        <button id="btnTabAdmin" class="tab-btn hidden" data-view="admin">⚙️ Administración</button>
         <button id="btnInstall" class="btn-install hidden">📲 Instalar App</button>
+        <button id="btnAuth" class="tab-btn" onclick="abrirModalAuth()">👤 Ingresar</button>
         <button id="btnOpenCart" class="btn-cart">
           🛒 Carrito <span id="cartCount" class="badge">0</span>
         </button>
@@ -159,8 +160,10 @@
     <div id="cartItems" class="drawer-body"></div>
     <div class="drawer-footer">
       <div class="checkout-box">
-        <label for="checkoutCliente">Cliente que realiza el pedido:</label>
-        <select id="checkoutCliente"></select>
+        <label>Cliente conectado:</label>
+        <div id="checkoutClienteInfo" style="font-size:0.9rem;color:#334155;margin-top:4px;">
+          Inicia sesión para finalizar tu compra
+        </div>
       </div>
       <div class="cart-total-row">
         <span>Total:</span>
@@ -183,7 +186,6 @@
 
   <div id="toast" class="toast"></div>
 
-  <script src="./js/config.js"></script>
-  <script src="./js/app.js"></script>
+  <script type="module" src="./js/app.js"></script>
 </body>
 </html>
